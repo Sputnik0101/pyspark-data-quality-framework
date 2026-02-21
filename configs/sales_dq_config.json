@@ -1,0 +1,39 @@
+{
+  "dataset_name": "sales",
+  "null_check": {
+    "columns": [
+      "order_id",
+      "customer_id",
+      "product_id"
+    ]
+  },
+  "duplicate_check": {
+    "key_columns": [
+      "order_id"
+    ]
+  },
+  "schema_check": {
+    "expected_schema": {
+      "order_id": "string",
+      "order_date": "string",
+      "customer_id": "string",
+      "product_id": "string",
+      "quantity": "string",
+      "unit_price": "string",
+      "discount_pct": "string",
+      "total_amount": "string"
+    }
+  },
+  "business_rules": {
+    "rules": [
+      {
+        "name": "quantity_positive",
+        "expr": "cast(quantity as int) > 0"
+      },
+      {
+        "name": "amount_positive",
+        "expr": "cast(total_amount as double) > 0"
+      }
+    ]
+  }
+}
